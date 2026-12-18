@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canteen Ordering System</title>
+<meta name="claude:search" content="A school canteen ordering web app. Browse the menu by category, search for food, add items to an order, enter a name and pickup time, and get an order number. Designed for usability with clear feedback, undo, and form validation. Similar to a food-ordering kiosk.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Canteen Ordering System</h1>
+  <p>Pick your food, choose a pickup time, and skip the line.</p>
+</header>
+
+<main id="app">
+<a class="jump" href="#cart" id="jump">View my order (0 items)</a>
+<form class="track" id="track" novalidate>
+  <label for="trackNo">Already ordered? Check your order status</label>
+  <div class="row"><input id="trackNo" placeholder="Order number, e.g. A-001" autocomplete="off"><button class="btn alt" type="submit">Check status</button></div>
+  <p class="err" id="trackErr" role="alert"></p>
+</form>
+<div class="wrap">
+  <section aria-labelledby="menu-h">
+    <h2 id="menu-h" class="hidden">Menu</h2>
+    <div class="tools">
+      <label for="q" class="hidden">Search the menu</label>
+      <input id="q" type="search" placeholder="Search food, e.g. siomai" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+    </div>
+    <ul class="menu" id="menu"></ul>
+    <p class="empty hidden" id="noresult">No food matches your search. Try another word or choose “All.”</p>
+  </section>
+
+  <aside id="cart" aria-labelledby="cart-h">
+    <h2 id="cart-h">My order</h2>
+    <p class="empty" id="cartEmpty">Your order is empty. Tap “Add” on any food to start.</p>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span id="total">₱0</span></div>
+    <form id="form" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" aria-describedby="nameErr">
+      <p class="err" id="nameErr" role="alert"></p>
+      <label for="time">Pickup time</label>
+      <select id="time" aria-describedby="timeErr">
+        <option value="">Choose a time</option>
+        <option>As soon as possible</option>
+        <option>10:00 AM (recess)</option>
+        <option>12:00 PM (lunch)</option>
+        <option>3:00 PM (afternoon snack)</option>
+      </select>
+      <p class="err" id="timeErr" role="alert"></p>
+      <fieldset class="pay"><legend>Payment method</legend>
+        <label class="opt"><input type="radio" name="pay" value="Cash" checked> Cash at the counter</label>
+        <label class="opt"><input type="radio" name="pay" value="GCash"> GCash (show your receipt at the counter)</label>
+      </fieldset>
+      <label for="note">Note for the cook (optional)</label>
+      <input id="note" placeholder="e.g. no onions">
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="btn" type="submit" id="place" style="width:100%">Place order</button>
+    </form>
+  </aside>
+</div>
+<section class="hist hidden" id="history" aria-labelledby="hist-h">
+  <h2 id="hist-h">My past orders</h2>
+  <ul class="hlist" id="histList"></ul>
+</section>
+</main>
+
+<section class="done hidden" id="done" aria-live="polite" tabindex="-1">
+  <h2>Order placed!</h2>
+  <p>Show this number at the counter:</p>
+  <p class="num" id="orderNo"></p>
+  <p class="badge" id="status"></p>
+  <p class="hint" id="statusHelp"></p>
+  <p id="doneInfo"></p>
+  <ul class="lines" id="doneLines"></ul>
+  <div class="total"><span>Total to pay</span><span id="doneTotal"></span></div>
+  <button class="btn" id="again" type="button">Start a new order</button>
+</section>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="undo">Undo</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
